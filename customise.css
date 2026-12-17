@@ -1,0 +1,86 @@
+/* Customise page. Uses the variables and base styles from style.css */
+[hidden]{display:none!important}
+nav a[aria-current="page"]:not(.nav-custom){color:var(--accent)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chead{padding:56px 0 44px;background:linear-gradient(180deg,var(--bg),var(--surface))}
+.chead h1{font-size:clamp(2.8rem,6.4vw,4.8rem);letter-spacing:-.005em}
+.chead h1 em{font-style:italic;color:var(--accent)}
+.chead .lead{margin:20px 0 0}
+.chead .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:26px 0 0;padding:0;list-style:none;font:400 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.chead .meta li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle}
+
+.builder{padding:56px 0 96px}
+.bgrid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:64px;align-items:start}
+.stagecol{position:sticky;top:calc(92px + env(safe-area-inset-top,0px))}
+.stage{display:flex;justify-content:center;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.stagebar{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.btn.sm{padding:10px 20px;font-size:.78rem}
+.btn[aria-pressed="true"]{background:transparent;color:var(--accent)}
+.btn[aria-pressed="true"]:hover{background:var(--accent);color:#fffaf0}
+.sum{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.sum li{padding:12px 14px;font-family:var(--serif);font-size:1.15rem;line-height:1.2;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sum li:nth-child(3n){border-right:0}
+.sum li:nth-last-child(-n+3){border-bottom:0}
+.sum span{display:block;font:400 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+.step{padding:30px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step h2{font-size:1.9rem;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.step h2 .n{font:400 .9rem var(--sans);letter-spacing:.16em;color:var(--accent)}
+.step h2 .val{margin-left:auto;font:400 .78rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.step .hint{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.og{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.og.wrapchips{display:flex;flex-wrap:wrap;gap:10px}
+.og.swg{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:14px 10px}
+
+label.opt{position:relative;display:block;gap:0;cursor:pointer;font:inherit;letter-spacing:normal;text-transform:none;color:inherit}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.opt .box{display:block;border:1px solid var(--line);background:var(--surface);padding:10px 8px 12px;text-align:center;transition:border-color .2s,box-shadow .2s,background .2s}
+.opt:hover .box{border-color:var(--accent)}
+.opt input:checked+.box{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:var(--bg)}
+.opt input:focus-visible+.box{outline:2px solid var(--accent);outline-offset:3px}
+.opt .box svg{display:block;width:100%;height:88px}
+.opt .box b{display:block;font:400 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-top:6px}
+.opt.sw .box{padding:0;border:0;background:none;box-shadow:none}
+.opt.sw .dot{display:block;width:40px;height:40px;margin:0 auto;border-radius:50%;border:1px solid rgba(0,0,0,.18);transition:box-shadow .2s}
+.opt.sw input:checked+.box .dot{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--accent)}
+.opt.sw input:focus-visible+.box{outline:0}
+.opt.sw input:focus-visible+.box .dot{outline:2px solid var(--accent);outline-offset:5px}
+.opt.chip .box{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:40px;font:400 .85rem var(--sans);letter-spacing:.04em;color:var(--ink)}
+.opt.chip i{flex:none;width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.subrow{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:20px}
+.subrow>span{font:400 .78rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.subrow .og{margin:0}
+input[type=color]{width:56px;height:40px;padding:2px;cursor:pointer}
+#fcw,#fin{margin-top:16px}
+#fcw{display:grid}
+form{margin-top:12px}
+#f .note a{color:var(--accent)}
+
+@media (max-width:900px){
+.chead{padding:40px 0 32px}
+.builder{padding:0 0 68px}
+.bgrid{grid-template-columns:1fr;gap:0}
+.stagecol{top:calc(72px + env(safe-area-inset-top,0px));z-index:5;background:var(--bg);padding:12px 0 10px}
+.stage svg{width:auto;height:34vh;aspect-ratio:400/460;max-width:100%}
+.stagebar{margin-top:10px;justify-content:center;flex-wrap:nowrap}.stagebar .btn{padding:9px 16px;letter-spacing:.1em}
+.sum{display:none}
+.step{padding:24px 0}
+.step h2 .val{margin-left:0;width:100%}
+}
+@media (max-width:520px){.og{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.flame,.flame2,.glow,.ember,.wisps{animation:none!important}.ember{opacity:0}}
+
+/* burning flame */
+.flame,.flame2,.glow{transform-box:fill-box;transform-origin:50% 100%}
+.flame{animation:flick 1.5s ease-in-out infinite}
+.flame2{animation:flick2 1.05s ease-in-out infinite}
+.glow{transform-origin:50% 50%;animation:glow 2.2s ease-in-out infinite}
+.wisps{animation:drift 3.2s ease-in-out infinite}
+.ember{animation:rise 2.8s ease-out infinite;opacity:0}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}14%{transform:scale(.94,1.07) skewX(-3deg)}30%{transform:scale(1.05,.95) skewX(2.5deg)}48%{transform:scale(.92,1.1) skewX(-2deg)}66%{transform:scale(1.04,.97) skewX(3deg)}84%{transform:scale(.97,1.05) skewX(-1deg)}}
+@keyframes flick2{0%,100%{transform:scale(1,1)}25%{transform:scale(.88,1.08) skewX(2deg)}55%{transform:scale(1.06,.92) skewX(-2deg)}80%{transform:scale(.92,1.05) skewX(1deg)}}
+@keyframes glow{0%,100%{opacity:.8;transform:scale(1)}35%{opacity:1;transform:scale(1.1)}65%{opacity:.88;transform:scale(.96)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-5px)}}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:.95}100%{opacity:0;transform:translate(7px,-46px)}}
